@@ -107,7 +107,7 @@
 
 	function VideoPicker(props) {
 		return el('div', { style: { marginBottom: '16px' } },
-			text(props.label, props.value, props.onChange, __('Direct MP4 or WebM URL; empty plays the bundled film. Use "Still image only" for just the poster.', 'miroir')),
+			text(props.label, props.value, props.onChange, __('Direct MP4 or WebM URL; empty shows only the poster. "Still image only" shows the poster even when a video is set.', 'miroir')),
 			el(be.MediaUploadCheck, null, el(be.MediaUpload, {
 				allowedTypes: ['video'],
 				onSelect: function (media) { props.onChange(media.url); },

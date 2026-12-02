@@ -114,10 +114,10 @@ class Miroir_Widget_Video_Hero extends Miroir_Widget {
 			'type'         => \Elementor\Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
-			'description'  => __( 'On: show only the poster images below and do not load any video, including the bundled film.', 'miroir' ),
+			'description'  => __( 'On: show only the poster images below and do not load any video, even when a video is set.', 'miroir' ),
 		) );
 		foreach ( array( 'video' => __( 'Campaign video (MP4 or WebM)', 'miroir' ), 'videoMobile' => __( 'Mobile video (optional portrait version)', 'miroir' ) ) as $key => $label ) {
-			$this->add_control( $key, array( 'label' => $label, 'type' => \Elementor\Controls_Manager::MEDIA, 'media_types' => array( 'video' ), 'description' => __( 'Muted loop. Empty: the bundled film plays; turn on "Still image only" to show just the poster. Reduced motion and data saver always use the poster.', 'miroir' ) ) );
+			$this->add_control( $key, array( 'label' => $label, 'type' => \Elementor\Controls_Manager::MEDIA, 'media_types' => array( 'video' ), 'description' => __( 'Muted loop. Empty: no video plays and only the poster shows. "Still image only" shows the poster even when a video is set. Reduced motion and data saver always use the poster.', 'miroir' ) ) );
 		}
 		foreach ( array( 'poster' => __( 'Desktop poster (9:4)', 'miroir' ), 'posterTablet' => __( 'Tablet poster (16:9)', 'miroir' ), 'posterMobile' => __( 'Mobile poster (3:4)', 'miroir' ) ) as $key => $label ) {
 			miroir_elementor_image_control( $this, $key, $label );
