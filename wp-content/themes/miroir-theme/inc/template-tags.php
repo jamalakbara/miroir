@@ -190,14 +190,14 @@ function miroir_mobile_shop_link( $link, $label, $url ) {
 
 add_filter(
 	'walker_nav_menu_start_el',
-	function ( $output, $item, $args ) {
+	function ( $output, $item, $depth, $args ) {
 		if ( 'primary' === $args->theme_location && 'panel__links' === $args->menu_class ) {
 			return miroir_mobile_shop_link( $output, $item->title, $item->url );
 		}
 		return $output;
 	},
 	10,
-	3
+	4
 );
 
 /**
