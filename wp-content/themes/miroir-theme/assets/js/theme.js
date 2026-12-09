@@ -2,6 +2,20 @@
 ( function () {
 	'use strict';
 
+	document.querySelectorAll( '#nav-panel .panel__links > li.menu-item-has-children' ).forEach( function ( item ) {
+		var link = item.querySelector( ':scope > a' );
+		var children = item.querySelector( ':scope > .sub-menu' );
+		if ( ! link || ! children ) { return; }
+
+		var disclosure = document.createElement( 'details' );
+		var summary = document.createElement( 'summary' );
+		disclosure.className = 'panel-menu';
+		summary.tabIndex = 0;
+		summary.textContent = link.textContent;
+		link.replaceWith( disclosure );
+		disclosure.append( summary, children );
+	} );
+
 	/* Homepage-only transparent navigation; layout is reserved before this enhancement. */
 	( function () {
 		var body = document.body;

@@ -257,15 +257,53 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	text-decoration: underline;
 	text-underline-offset: 4px;
 }
-.panel__links a {
+.panel__links a,
+.panel-menu summary,
+.panel--drawer .panel-row {
+	border-bottom: 1px solid var(--line);
+}
+.panel__links a,
+.panel-menu summary {
 	display: block;
 	padding: 16px 0;
-	box-shadow: 0 0.5px 0 var(--line);
 	font-size: var(--text-md);
 	line-height: 24px;
 	font-weight: 400;
 	letter-spacing: var(--track-nav);
 }
+.panel__links a:focus-visible,
+.panel-menu summary:focus-visible,
+.panel--drawer .panel-row:focus-visible {
+	outline: none;
+	border-bottom-color: currentColor;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.panel-menu summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	list-style: none;
+	cursor: pointer;
+}
+.panel-menu summary::-webkit-details-marker { display: none; }
+.panel-menu summary::after {
+	content: "";
+	flex: none;
+	width: 14px;
+	height: 8px;
+	margin-inline-end: 15px;
+	background: currentColor;
+	clip-path: polygon(0 12%, 8% 0, 50% 75%, 92% 0, 100% 12%, 50% 100%);
+}
+.panel-menu[open] summary::after { transform: rotate(180deg); }
+.panel__links .sub-menu { padding-inline-start: 16px; }
+.panel__links .sub-menu a {
+	min-height: 48px;
+	padding: 11px 0;
+}
+.panel__links .sub-menu a[aria-current="page"] { text-decoration: underline; }
 .site-main.has-panel > :not(.panel) { display: none; }
 .panel-row {
 	display: flex;

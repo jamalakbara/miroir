@@ -1,6 +1,6 @@
 <?php
 /**
- * Shop sidebar (screen 02 "Filter Sidebar"): two link groups from menus.
+ * Category and featured menus for the sidebar or mobile listing controls.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,18 +17,37 @@ $groups = array(
 		)
 	),
 );
+$groups = array_filter(
+	$groups,
+	function ( $group ) {
+		return ! empty( $group['items'] );
+	}
+);
+$mobile = ! empty( $args['mobile'] );
+if ( $mobile && ! $groups ) {
+	return;
+}
 ?>
-<aside class="plp__filters" aria-label="<?php esc_attr_e( 'Filter products', 'miroir' ); ?>">
+<?php if ( $mobile ) : ?>
+	<details class="plp__dd plp__dd--categories" data-dd="categories">
+		<summary class="plp__dd-trigger"><span><?php esc_html_e( 'Categories', 'miroir' ); ?></span><?php echo miroir_icon( 'chevron-down', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></summary>
+		<div class="plp__dd-panel">
+<?php else : ?>
+	<aside class="plp__filters" aria-label="<?php esc_attr_e( 'Filter products', 'miroir' ); ?>">
+<?php endif; ?>
 	<?php foreach ( $groups as $group ) : ?>
-		<?php if ( $group['items'] ) : ?>
-			<nav class="filter-group" aria-label="<?php echo esc_attr( $group['title'] ); ?>">
-				<p class="filter-group__title"><?php echo esc_html( $group['title'] ); ?></p>
-				<ul class="filter-group__items filter-group__items--indent">
-					<?php foreach ( $group['items'] as $item ) : ?>
-						<li><a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
-			</nav>
-		<?php endif; ?>
+		<nav class="filter-group" aria-label="<?php echo esc_attr( $group['title'] ); ?>">
+			<p class="filter-group__title"><?php echo esc_html( $group['title'] ); ?></p>
+			<ul class="filter-group__items filter-group__items--indent">
+				<?php foreach ( $group['items'] as $item ) : ?>
+					<li><a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
+		</nav>
 	<?php endforeach; ?>
-</aside>
+<?php if ( $mobile ) : ?>
+		</div>
+	</details>
+<?php else : ?>
+	</aside>
+<?php endif; ?>

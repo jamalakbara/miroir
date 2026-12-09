@@ -150,7 +150,7 @@ function miroir_menu( $location, $fallback, $class ) {
 				'theme_location' => $location,
 				'container'      => false,
 				'menu_class'     => $class,
-				'depth'          => 1,
+				'depth'          => 'panel__links' === $class ? 0 : 1,
 				'fallback_cb'    => false,
 			)
 		);
