@@ -1,8 +1,8 @@
 <?php
 /**
- * Collection title, result count and the Size and Sort by dropdowns. Both are
- * <details> panels that open under the bar (one at a time, see theme.js), so they
- * also work without JavaScript. Choices apply at once.
+ * Collection title, result count and the Categories, Size and Sort by dropdowns.
+ * The panels open under the bar and work without JavaScript. Size and sort
+ * choices apply at once.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,6 +22,7 @@ if ( $sizes['chosen'] ) {
 <div class="plp__bar" data-listing-bar>
 	<p class="plp__bar-title"><?php echo esc_html( miroir_listing_title() ); ?></p>
 	<p class="plp__bar-count" data-listing-count role="status"><?php echo esc_html( sprintf( /* translators: %d: number of products in the listing. */ _n( '%d item', '%d items', $count, 'miroir' ), $count ) ); ?></p>
+	<?php get_template_part( 'template-parts/shop-filters', null, array( 'mobile' => true ) ); ?>
 	<?php if ( $sizes['terms'] ) : ?>
 		<details class="plp__dd plp__dd--size" data-dd="size">
 			<summary class="plp__dd-trigger"><span><?php echo esc_html( $size ); ?></span><?php echo miroir_icon( 'chevron-down', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></summary>

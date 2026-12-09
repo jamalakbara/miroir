@@ -52,6 +52,7 @@
 /* Size and Sort by: <details> dropdowns that open under the bar, one at a time. */
 .plp__dd--size { grid-area: size; }
 .plp__dd--sort { grid-area: sort; }
+.plp__dd--categories { display: none; grid-area: categories; }
 .plp__dd { position: relative; }
 .plp__dd-trigger {
 	display: flex;
@@ -154,12 +155,27 @@
 	.plp__filters { display: none; }
 	.plp__bar {
 		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas: "title title" "count count" "size sort";
+		grid-template-areas: "title title" "count count" "categories categories" "size sort";
 		row-gap: 3px;
 	}
 	.plp__bar-count { margin-right: 0; }
 	/* The dropdown panels span the content width under the bar. */
 	.plp__dd { position: static; }
+	.plp__dd--categories { display: block; }
+	.plp__dd--categories .plp__dd-panel {
+		gap: 12px;
+		max-height: min(50dvh, 360px);
+		overflow-y: auto;
+		padding: 12px 16px;
+	}
+	.plp__dd--categories .filter-group__items { gap: 0; padding-left: 0; }
+	.plp__dd--categories .filter-group__items a {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: 44px;
+	}
+	.plp__dd--categories .filter-group__items a:focus-visible { outline-offset: -2px; }
 	.plp__dd--sort .plp__dd-trigger { min-width: 0; }
 	.plp__dd-panel,
 	.plp__dd--size .plp__dd-panel,

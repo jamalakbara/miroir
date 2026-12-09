@@ -9,7 +9,6 @@ on:
     paths:
       - 'wp-content/themes/miroir-theme/**'
       - 'wp-content/plugins/miroir-*/**'
-      - '.github/workflows/deploy.yml'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -49,7 +48,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
 
       - name: Copy theme and plugins
-        if: github.ref_name != 'development'
         run: |
           # Avenir files are licensed and kept out of git, so --delete must not remove them.
           for dir in wp-content/themes/miroir-theme wp-content/plugins/miroir-currency wp-content/plugins/miroir-demo wp-content/plugins/miroir-redirects wp-content/plugins/miroir-whatsapp-order; do
@@ -58,58 +56,6 @@ jobs:
               -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes" \
               "$dir/" "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/$dir/"
           done
-
-      - name: Add staging Header examples
-        if: github.ref_name == 'development' && !inputs.dry_run
-        run: |
-          timeout 60 ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes -o ConnectTimeout=15 "$SSH_USER@$SSH_HOST" "cd '$DEPLOY_PATH' && wp eval-file -" <<'PHP'
-          <?php
-          if ( 'staging.miroir.id' !== wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) {
-              WP_CLI::error( 'Expected the Miroir staging site.' );
-          }
-          $menu_id = get_nav_menu_locations()['primary'] ?? 0;
-          if ( ! $menu_id ) {
-              WP_CLI::error( 'The primary menu is not assigned.' );
-          }
-          $items = wp_get_nav_menu_items( $menu_id ) ?: array();
-          $shop_url = untrailingslashit( wc_get_page_permalink( 'shop' ) );
-          $parents = array_values( array_filter( $items, function ( $item ) use ( $shop_url ) {
-              return ! (int) $item->menu_item_parent && untrailingslashit( $item->url ) === $shop_url;
-          } ) );
-          if ( 1 !== count( $parents ) ) {
-              WP_CLI::error( 'Expected one top-level Header item linking to the Shop page.' );
-          }
-          $parent_id = (int) $parents[0]->ID;
-          $terms = array();
-          foreach ( array( 'dress', 'shop-by-miroir' ) as $slug ) {
-              $term = get_term_by( 'slug', $slug, 'product_cat' );
-              if ( ! $term ) {
-                  WP_CLI::error( "Missing product category: $slug." );
-              }
-              $terms[] = $term;
-          }
-          foreach ( $terms as $term ) {
-              foreach ( $items as $item ) {
-                  if ( (int) $item->menu_item_parent === $parent_id &&
-                      ( ( 'product_cat' === $item->object && (int) $item->object_id === $term->term_id ) ||
-                          untrailingslashit( $item->url ) === untrailingslashit( get_term_link( $term ) ) ) ) {
-                      WP_CLI::log( "Already present under Shop: $term->name." );
-                      continue 2;
-                  }
-              }
-              $result = wp_update_nav_menu_item( $menu_id, 0, array(
-                  'menu-item-parent-id' => $parent_id,
-                  'menu-item-type' => 'taxonomy',
-                  'menu-item-object' => 'product_cat',
-                  'menu-item-object-id' => $term->term_id,
-                  'menu-item-status' => 'publish',
-              ) );
-              if ( ! $result || is_wp_error( $result ) ) {
-                  WP_CLI::error( "Could not add $term->name." );
-              }
-              WP_CLI::log( "Added under Shop: $term->name." );
-          }
-          PHP
 
       - name: Flush WordPress cache
         if: ${{ !inputs.dry_run }}
