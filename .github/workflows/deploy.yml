@@ -61,7 +61,7 @@ jobs:
       - name: Add staging Header examples
         if: github.ref_name == 'development' && !inputs.dry_run
         run: |
-          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "cd '$DEPLOY_PATH' && wp eval-file /dev/stdin" <<'PHP'
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "cd '$DEPLOY_PATH' && wp eval-file -" <<'PHP'
           <?php
           if ( 'staging.miroir.id' !== wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) {
               WP_CLI::error( 'Expected the Miroir staging site.' );
