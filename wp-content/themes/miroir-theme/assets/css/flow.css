@@ -290,20 +290,19 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 .panel-menu summary::-webkit-details-marker { display: none; }
 .panel-menu summary::after {
 	content: "";
-	width: 8px;
+	flex: none;
+	width: 14px;
 	height: 8px;
-	margin-inline-end: 4px;
-	border: solid currentColor;
-	border-width: 0 1px 1px 0;
-	transform: rotate(45deg);
+	margin-inline-end: 15px;
+	background: currentColor;
+	clip-path: polygon(0 12%, 8% 0, 50% 75%, 92% 0, 100% 12%, 50% 100%);
 }
-.panel-menu[open] summary::after { transform: rotate(225deg); }
+.panel-menu[open] summary::after { transform: rotate(180deg); }
 .panel__links .sub-menu { padding-inline-start: 16px; }
 .panel__links .sub-menu a,
 .panel-menu > a {
-	min-height: 44px;
-	padding: 10px 0;
-	font-size: var(--text-sm);
+	min-height: 48px;
+	padding: 11px 0;
 }
 .panel-menu > a { margin-inline-start: 16px; }
 .panel__links .sub-menu a[aria-current="page"] { text-decoration: underline; }
