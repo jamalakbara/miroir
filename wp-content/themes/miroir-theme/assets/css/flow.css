@@ -257,7 +257,8 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	text-decoration: underline;
 	text-underline-offset: 4px;
 }
-.panel__links a {
+.panel__links a,
+.panel-shop summary {
 	display: block;
 	padding: 16px 0;
 	box-shadow: 0 0.5px 0 var(--line);
@@ -266,6 +267,28 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	font-weight: 400;
 	letter-spacing: var(--track-nav);
 }
+.panel-shop summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	list-style: none;
+	cursor: pointer;
+}
+.panel-shop summary::-webkit-details-marker { display: none; }
+.panel-shop[open] summary .icon { transform: rotate(180deg); }
+.panel-shop__links { padding-inline: 16px; }
+.panel-shop__links a {
+	min-height: 44px;
+	padding: 10px 0;
+	font-size: var(--text-sm);
+}
+.panel-shop__title {
+	margin: 16px 0 0;
+	font-size: var(--text-sm);
+	font-weight: 600;
+}
+.panel-shop__links a[aria-current="page"] { text-decoration: underline; }
 .site-main.has-panel > :not(.panel) { display: none; }
 .panel-row {
 	display: flex;

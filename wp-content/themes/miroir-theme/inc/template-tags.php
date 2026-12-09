@@ -158,10 +158,47 @@ function miroir_menu( $location, $fallback, $class ) {
 	}
 	echo '<ul class="' . esc_attr( $class ) . '">';
 	foreach ( $fallback as $label => $url ) {
-		printf( '<li class="menu-item"><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
+		$link = sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html( $label ) );
+		if ( 'panel__links' === $class && __( 'shop', 'miroir' ) === $label ) {
+			$link = miroir_mobile_shop_link( $link, $label, $url );
+		}
+		echo '<li class="menu-item">' . $link . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the renderer.
 	}
 	echo '</ul>';
 }
+
+/** Expand the WooCommerce Shop item in the drawer while retaining its destination. */
+function miroir_mobile_shop_link( $link, $label, $url ) {
+	if ( ! function_exists( 'wc_get_page_permalink' ) || untrailingslashit( $url ) !== untrailingslashit( wc_get_page_permalink( 'shop' ) ) ) {
+		return $link;
+	}
+
+	$groups = array_filter(
+		miroir_shop_filter_groups(),
+		function ( $group ) {
+			return ! empty( $group['items'] );
+		}
+	);
+	if ( ! $groups ) {
+		return $link;
+	}
+
+	ob_start();
+	get_template_part( 'template-parts/mobile-shop-menu', null, compact( 'label', 'url', 'groups' ) );
+	return ob_get_clean();
+}
+
+add_filter(
+	'walker_nav_menu_start_el',
+	function ( $output, $item, $args ) {
+		if ( 'primary' === $args->theme_location && 'panel__links' === $args->menu_class ) {
+			return miroir_mobile_shop_link( $output, $item->title, $item->url );
+		}
+		return $output;
+	},
+	10,
+	3
+);
 
 /**
  * URL of a page: the one chosen under Customize > Linked pages, else the page

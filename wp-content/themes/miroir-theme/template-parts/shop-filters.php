@@ -5,18 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$groups = array(
-	miroir_filter_group( 'plp-categories', miroir_text( 'shop_title' ), array( 'bottoms', 'dress', 'outerwear', 'tops' ) ),
-	miroir_filter_group(
-		'plp-featured',
-		miroir_text( 'filter_featured' ),
-		array(
-			'new-collection' => __( 'new arrivals', 'miroir' ),
-			'best-seller'    => __( 'best sellers', 'miroir' ),
-			'at-the-studio'  => __( 'by miroir collection', 'miroir' ),
-		)
-	),
-);
+$groups = miroir_shop_filter_groups();
 ?>
 <aside class="plp__filters" aria-label="<?php esc_attr_e( 'Filter products', 'miroir' ); ?>">
 	<?php foreach ( $groups as $group ) : ?>
