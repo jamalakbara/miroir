@@ -258,14 +258,26 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	text-underline-offset: 4px;
 }
 .panel__links a,
+.panel-shop summary,
+.panel--drawer .panel-row {
+	border-bottom: 1px solid var(--line);
+}
+.panel__links a,
 .panel-shop summary {
 	display: block;
 	padding: 16px 0;
-	box-shadow: 0 0.5px 0 var(--line);
 	font-size: var(--text-md);
 	line-height: 24px;
 	font-weight: 400;
 	letter-spacing: var(--track-nav);
+}
+.panel__links a:focus-visible,
+.panel-shop summary:focus-visible,
+.panel--drawer .panel-row:focus-visible {
+	outline: none;
+	border-bottom-color: currentColor;
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 .panel-shop summary {
 	display: flex;
