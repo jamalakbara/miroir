@@ -219,22 +219,6 @@ function miroir_filter_group( $location, $title, $fallback ) {
 	return compact( 'title', 'items' );
 }
 
-/** Category and featured links shared by the listing and mobile Shop menu. */
-function miroir_shop_filter_groups() {
-	return array(
-		miroir_filter_group( 'plp-categories', miroir_text( 'shop_title' ), array( 'bottoms', 'dress', 'outerwear', 'tops' ) ),
-		miroir_filter_group(
-			'plp-featured',
-			miroir_text( 'filter_featured' ),
-			array(
-				'new-collection' => __( 'new arrivals', 'miroir' ),
-				'best-seller'    => __( 'best sellers', 'miroir' ),
-				'at-the-studio'  => __( 'by miroir collection', 'miroir' ),
-			)
-		),
-	);
-}
-
 /**
  * Coupons on the bag, for the bag and review totals.
  *

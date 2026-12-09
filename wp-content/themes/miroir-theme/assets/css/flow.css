@@ -258,12 +258,12 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	text-underline-offset: 4px;
 }
 .panel__links a,
-.panel-shop summary,
+.panel-menu summary,
 .panel--drawer .panel-row {
 	border-bottom: 1px solid var(--line);
 }
 .panel__links a,
-.panel-shop summary {
+.panel-menu summary {
 	display: block;
 	padding: 16px 0;
 	font-size: var(--text-md);
@@ -272,14 +272,14 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	letter-spacing: var(--track-nav);
 }
 .panel__links a:focus-visible,
-.panel-shop summary:focus-visible,
+.panel-menu summary:focus-visible,
 .panel--drawer .panel-row:focus-visible {
 	outline: none;
 	border-bottom-color: currentColor;
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
-.panel-shop summary {
+.panel-menu summary {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -287,20 +287,26 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 	list-style: none;
 	cursor: pointer;
 }
-.panel-shop summary::-webkit-details-marker { display: none; }
-.panel-shop[open] summary .icon { transform: rotate(180deg); }
-.panel-shop__links { padding-inline: 16px; }
-.panel-shop__links a {
+.panel-menu summary::-webkit-details-marker { display: none; }
+.panel-menu summary::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin-inline-end: 4px;
+	border: solid currentColor;
+	border-width: 0 1px 1px 0;
+	transform: rotate(45deg);
+}
+.panel-menu[open] summary::after { transform: rotate(225deg); }
+.panel__links .sub-menu { padding-inline-start: 16px; }
+.panel__links .sub-menu a,
+.panel-menu > a {
 	min-height: 44px;
 	padding: 10px 0;
 	font-size: var(--text-sm);
 }
-.panel-shop__title {
-	margin: 16px 0 0;
-	font-size: var(--text-sm);
-	font-weight: 600;
-}
-.panel-shop__links a[aria-current="page"] { text-decoration: underline; }
+.panel-menu > a { margin-inline-start: 16px; }
+.panel__links .sub-menu a[aria-current="page"] { text-decoration: underline; }
 .site-main.has-panel > :not(.panel) { display: none; }
 .panel-row {
 	display: flex;

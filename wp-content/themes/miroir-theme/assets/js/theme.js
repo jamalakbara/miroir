@@ -2,6 +2,28 @@
 ( function () {
 	'use strict';
 
+	document.querySelectorAll( '#nav-panel .panel__links > li.menu-item-has-children' ).forEach( function ( item ) {
+		var link = item.querySelector( ':scope > a' );
+		var children = item.querySelector( ':scope > .sub-menu' );
+		if ( ! link || ! children ) { return; }
+
+		var disclosure = document.createElement( 'details' );
+		var summary = document.createElement( 'summary' );
+		disclosure.className = 'panel-menu';
+		summary.tabIndex = 0;
+		summary.textContent = link.textContent;
+		item.insertBefore( disclosure, link );
+		disclosure.append( summary );
+		var url = link.getAttribute( 'href' );
+		if ( url && url !== '#' ) {
+			link.textContent = item.closest( '[data-menu-view-all]' ).dataset.menuViewAll;
+			disclosure.append( link );
+		} else {
+			link.remove();
+		}
+		disclosure.append( children );
+	} );
+
 	/* Homepage-only transparent navigation; layout is reserved before this enhancement. */
 	( function () {
 		var body = document.body;
