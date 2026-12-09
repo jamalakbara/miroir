@@ -299,12 +299,10 @@ form.cart[aria-busy="true"] .single_add_to_cart_button { opacity: 0.6; cursor: w
 }
 .panel-menu[open] summary::after { transform: rotate(180deg); }
 .panel__links .sub-menu { padding-inline-start: 16px; }
-.panel__links .sub-menu a,
-.panel-menu > a {
+.panel__links .sub-menu a {
 	min-height: 48px;
 	padding: 11px 0;
 }
-.panel-menu > a { margin-inline-start: 16px; }
 .panel__links .sub-menu a[aria-current="page"] { text-decoration: underline; }
 .site-main.has-panel > :not(.panel) { display: none; }
 .panel-row {

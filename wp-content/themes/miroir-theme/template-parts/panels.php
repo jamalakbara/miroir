@@ -26,7 +26,7 @@ $row = function ( $label, $url ) use ( $arrow ) {
 };
 ?>
 <dialog class="flow panel panel--modal panel--drawer" id="nav-panel" data-panel="nav" aria-label="<?php esc_attr_e( 'Menu', 'miroir' ); ?>"<?php echo 'nav' === $open ? ' open' : ''; ?>>
-	<nav class="flow__col" aria-label="<?php esc_attr_e( 'Menu', 'miroir' ); ?>" data-menu-view-all="<?php esc_attr_e( 'View all', 'miroir' ); ?>">
+	<nav class="flow__col" aria-label="<?php esc_attr_e( 'Menu', 'miroir' ); ?>">
 		<?php miroir_menu( 'primary', miroir_menu_fallback( 'primary' ), 'panel__links' ); ?>
 		<a class="panel-row" href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/' ) ); ?>"><?php echo esc_html( miroir_text( 'nav_account' ) ); ?></a>
 		<?php $currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'IDR'; ?>

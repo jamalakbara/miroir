@@ -12,16 +12,8 @@
 		disclosure.className = 'panel-menu';
 		summary.tabIndex = 0;
 		summary.textContent = link.textContent;
-		item.insertBefore( disclosure, link );
-		disclosure.append( summary );
-		var url = link.getAttribute( 'href' );
-		if ( url && url !== '#' ) {
-			link.textContent = item.closest( '[data-menu-view-all]' ).dataset.menuViewAll;
-			disclosure.append( link );
-		} else {
-			link.remove();
-		}
-		disclosure.append( children );
+		link.replaceWith( disclosure );
+		disclosure.append( summary, children );
 	} );
 
 	/* Homepage-only transparent navigation; layout is reserved before this enhancement. */
